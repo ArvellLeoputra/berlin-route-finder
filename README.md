@@ -56,16 +56,16 @@ All measurements and how to reproduce them are in [docs/benchmarks.md](docs/benc
 
 ## Run locally
 
+Needs [uv](https://docs.astral.sh/uv/getting-started/installation/). It installs Python 3.12 and the exact library versions from `uv.lock` for you.
+
 ```bash
 git clone https://github.com/ArvellLeoputra/berlin-route-finder.git
 cd berlin-route-finder
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-streamlit run app.py
+uv sync
+uv run streamlit run app.py
 ```
 
-`pytest` runs 19 tests (routing distances, A* against Dijkstra, the compact graphs against the full ones, both planners against known best trips, the exact search never worse than the shortlist). They also run on every push with GitHub Actions.
+`uv run pytest` runs 22 tests (routing distances, A* against Dijkstra, the compact graphs against the full ones, both planners against known best trips, the exact search never worse than the shortlist, and the app itself from input to result). They also run on every push with GitHub Actions on Python 3.12, 3.13 and 3.14.
 
 ## Project structure
 
