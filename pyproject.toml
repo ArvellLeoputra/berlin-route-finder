@@ -1,0 +1,18 @@
+[project]
+name = "berlin-route-finder"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "folium==0.20.0",
+    "matplotlib==3.11.2",
+    "networkx==3.7",
+    "osmnx==2.1.1",
+    "scikit-learn==1.9.1",
+    "streamlit==1.66.0",
+    "streamlit-folium==0.27.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
