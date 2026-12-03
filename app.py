@@ -23,9 +23,10 @@ def find_place(name, label):
         point = cached_geodata(name)
     except (InsufficientResponseError, ValueError):
         st.error(f"Couldn't find the {label} '{name}'. Try another name.")
+        st.stop()
     except requests.RequestException:
         st.error("Couldn't reach the map service. Check your connection and try again.")
-    st.stop()
+        st.stop()
 
     dist = ox.distance.great_circle(CENTER[0], CENTER[1], point[0], point[1])
     if dist > RADIUS:
